@@ -12,6 +12,9 @@ import uk.ac.tees.mad.s3533898.feature.auth.RegisterScreen
 import uk.ac.tees.mad.s3533898.feature.home.HomeScreen
 import uk.ac.tees.mad.s3533898.feature.home.PlaceholderScreen
 import uk.ac.tees.mad.s3533898.feature.medicine.AddEditMedicineScreen
+import uk.ac.tees.mad.s3533898.feature.medicine.MedicineDetailScreen
+import uk.ac.tees.mad.s3533898.feature.scan.ScanScreen
+import uk.ac.tees.mad.s3533898.feature.search.SearchScreen
 import uk.ac.tees.mad.s3533898.feature.splash.SplashScreen
 
 /**
@@ -54,8 +57,8 @@ fun MediMateNavHost(navController: NavHostController = rememberNavController()) 
 
         composable(Screen.Home.route) {
             HomeScreen(
-                onAddClick = { navController.navigate(Screen.MedicineForm.addRoute()) },
-                onMedicineClick = { id -> navController.navigate(Screen.MedicineForm.editRoute(id)) },
+                onAddClick = { navController.navigate(Screen.Search.route) },
+                onMedicineClick = { id -> navController.navigate(Screen.MedicineDetail.forSaved(id)) },
                 onRemindersClick = { navController.navigate(Screen.Reminders.route) },
                 onProfileClick = { navController.navigate(Screen.Profile.route) }
             )
@@ -72,6 +75,48 @@ fun MediMateNavHost(navController: NavHostController = rememberNavController()) 
             )
         ) {
             AddEditMedicineScreen(onDone = { navController.popBackStack() })
+        }
+
+        composable(Screen.Search.route) {
+            SearchScreen(
+                onBack = { navController.popBackStack() },
+                onScanClick = { navController.navigate(Screen.Scan.route) },
+                onResultClick = { info -> navController.navigate(Screen.MedicineDetail.forName(info.name)) },
+                onAddManually = { navController.navigate(Screen.MedicineForm.addRoute()) }
+            )
+        }
+
+        composable(Screen.Scan.route) {
+            ScanScreen(
+                onBack = { navController.popBackStack() },
+                onBarcode = { code ->
+                    navController.navigate(Screen.MedicineDetail.forBarcode(code)) {
+                        popUpTo(Screen.Scan.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable(
+            route = Screen.MedicineDetail.route,
+            arguments = listOf(
+                navArgument(Screen.MedicineDetail.ARG_SAVED_ID) {
+                    type = NavType.StringType; defaultValue = "-1"
+                },
+                navArgument(Screen.MedicineDetail.ARG_NAME) {
+                    type = NavType.StringType; defaultValue = ""
+                },
+                navArgument(Screen.MedicineDetail.ARG_NDC) {
+                    type = NavType.StringType; defaultValue = ""
+                }
+            )
+        ) {
+            MedicineDetailScreen(
+                onBack = { navController.popBackStack() },
+                onAdded = { navController.popBackStack(Screen.Home.route, inclusive = false) },
+                onEdit = { id -> navController.navigate(Screen.MedicineForm.editRoute(id)) },
+                onDeleted = { navController.popBackStack(Screen.Home.route, inclusive = false) }
+            )
         }
 
         composable(Screen.Reminders.route) {
