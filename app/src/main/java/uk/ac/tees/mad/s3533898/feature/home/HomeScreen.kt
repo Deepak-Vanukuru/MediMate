@@ -34,7 +34,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import uk.ac.tees.mad.s3533898.core.di.MediMateViewModelFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uk.ac.tees.mad.s3533898.domain.model.Medicine
 
@@ -52,7 +53,7 @@ fun HomeScreen(
     onMedicineClick: (Long) -> Unit,
     onRemindersClick: () -> Unit,
     onProfileClick: () -> Unit,
-    viewModel: HomeViewModel = hiltViewModel()
+    viewModel: HomeViewModel = viewModel(factory = MediMateViewModelFactory)
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 

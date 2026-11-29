@@ -5,12 +5,9 @@ import kotlinx.coroutines.flow.first
 import uk.ac.tees.mad.s3533898.core.security.CryptoManager
 import uk.ac.tees.mad.s3533898.data.local.datastore.UserPreferencesDataSource
 import uk.ac.tees.mad.s3533898.domain.model.UserPreferences
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** Single entry point for local-account auth (register, unlock, wipe). */
-@Singleton
-class AuthRepository @Inject constructor(
+class AuthRepository constructor(
     private val dataSource: UserPreferencesDataSource,
     private val crypto: CryptoManager
 ) {

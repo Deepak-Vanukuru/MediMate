@@ -3,7 +3,6 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.hilt)
 }
 
 android {
@@ -64,10 +63,6 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
 
     // Hilt (DI)
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
-    implementation(libs.androidx.hilt.navigation.compose)
-    implementation(libs.androidx.hilt.work)
 
     // Room (local persistence + offline cache)
     implementation(libs.androidx.room.runtime)

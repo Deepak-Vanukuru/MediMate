@@ -4,10 +4,7 @@ import android.content.Context
 import android.util.Base64
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
-import dagger.hilt.android.qualifiers.ApplicationContext
 import java.security.SecureRandom
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Supplies (and persists) the random passphrase used to encrypt the Room
@@ -15,9 +12,8 @@ import javax.inject.Singleton
  * EncryptedSharedPreferences, whose key is held in the Android Keystore —
  * so the database key is never written to disk in plain text.
  */
-@Singleton
-class DatabaseKeyProvider @Inject constructor(
-    @ApplicationContext context: Context
+class DatabaseKeyProvider constructor(
+    context: Context
 ) {
     private val prefs by lazy {
         val masterKey = MasterKey.Builder(context)

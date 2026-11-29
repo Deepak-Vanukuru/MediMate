@@ -24,7 +24,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import uk.ac.tees.mad.s3533898.core.di.MediMateViewModelFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uk.ac.tees.mad.s3533898.core.security.BiometricAuthenticator
 import uk.ac.tees.mad.s3533898.core.util.findFragmentActivity
@@ -32,7 +33,7 @@ import uk.ac.tees.mad.s3533898.core.util.findFragmentActivity
 @Composable
 fun LoginScreen(
     onAuthenticated: () -> Unit,
-    viewModel: AuthViewModel = hiltViewModel()
+    viewModel: AuthViewModel = viewModel(factory = MediMateViewModelFactory)
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val prefs by viewModel.userPreferences.collectAsStateWithLifecycle()

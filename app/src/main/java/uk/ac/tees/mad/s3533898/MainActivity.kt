@@ -8,15 +8,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.fragment.app.FragmentActivity
-import dagger.hilt.android.AndroidEntryPoint
 import uk.ac.tees.mad.s3533898.core.navigation.MediMateNavHost
 import uk.ac.tees.mad.s3533898.core.theme.MediMateTheme
 
 /**
  * Single-activity host. Extends [FragmentActivity] so BiometricPrompt can attach.
- * [AndroidEntryPoint] lets Hilt inject ViewModels into the Compose tree.
+ * ViewModels are provided in the Compose tree by MediMateViewModelFactory.
  */
-@AndroidEntryPoint
 class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
