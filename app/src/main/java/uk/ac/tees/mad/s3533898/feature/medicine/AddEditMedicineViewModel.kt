@@ -3,7 +3,6 @@ package uk.ac.tees.mad.s3533898.feature.medicine
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -11,7 +10,6 @@ import kotlinx.coroutines.launch
 import uk.ac.tees.mad.s3533898.core.navigation.Screen
 import uk.ac.tees.mad.s3533898.data.repository.MedicineRepository
 import uk.ac.tees.mad.s3533898.domain.model.Medicine
-import javax.inject.Inject
 
 data class MedicineFormState(
     val id: Long = 0L,
@@ -31,8 +29,7 @@ data class MedicineFormState(
  * starts a blank add form. All writes go through the repository to the
  * encrypted Room database.
  */
-@HiltViewModel
-class AddEditMedicineViewModel @Inject constructor(
+class AddEditMedicineViewModel constructor(
     private val repository: MedicineRepository,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {

@@ -2,7 +2,6 @@ package uk.ac.tees.mad.s3533898.feature.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -11,7 +10,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import uk.ac.tees.mad.s3533898.data.repository.AuthRepository
 import uk.ac.tees.mad.s3533898.domain.model.UserPreferences
-import javax.inject.Inject
 
 data class AuthUiState(
     val isLoading: Boolean = false,
@@ -19,8 +17,7 @@ data class AuthUiState(
     val success: Boolean = false
 )
 
-@HiltViewModel
-class AuthViewModel @Inject constructor(
+class AuthViewModel constructor(
     private val authRepository: AuthRepository
 ) : ViewModel() {
 

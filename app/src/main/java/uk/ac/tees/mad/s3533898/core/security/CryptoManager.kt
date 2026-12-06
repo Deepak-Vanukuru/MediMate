@@ -4,8 +4,6 @@ import android.util.Base64
 import java.security.SecureRandom
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Hashes and verifies the user's unlock PIN.
@@ -14,8 +12,7 @@ import javax.inject.Singleton
  * with PBKDF2 (HMAC-SHA256, 120k iterations) over a per-user random salt, so a
  * leaked DataStore file does not reveal the PIN and brute-forcing is slow.
  */
-@Singleton
-class CryptoManager @Inject constructor() {
+class CryptoManager constructor() {
 
     fun generateSalt(): String {
         val salt = ByteArray(16)

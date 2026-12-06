@@ -7,12 +7,9 @@ import uk.ac.tees.mad.s3533898.data.remote.api.OpenFdaApi
 import uk.ac.tees.mad.s3533898.domain.model.DrugInfo
 import uk.ac.tees.mad.s3533898.domain.model.toDrugInfo
 import java.io.IOException
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** Fetches authoritative drug info from openFDA over HTTPS. */
-@Singleton
-class DrugInfoRepository @Inject constructor(
+class DrugInfoRepository constructor(
     private val api: OpenFdaApi
 ) {
     /** Search by brand or generic name. */

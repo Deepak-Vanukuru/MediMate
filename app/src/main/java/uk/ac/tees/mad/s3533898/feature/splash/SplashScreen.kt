@@ -21,7 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import uk.ac.tees.mad.s3533898.core.di.MediMateViewModelFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import uk.ac.tees.mad.s3533898.feature.auth.AuthViewModel
@@ -29,7 +30,7 @@ import uk.ac.tees.mad.s3533898.feature.auth.AuthViewModel
 @Composable
 fun SplashScreen(
     onDecide: (hasAccount: Boolean) -> Unit,
-    viewModel: AuthViewModel = hiltViewModel()
+    viewModel: AuthViewModel = viewModel(factory = MediMateViewModelFactory)
 ) {
     val prefs by viewModel.userPreferences.collectAsStateWithLifecycle()
 

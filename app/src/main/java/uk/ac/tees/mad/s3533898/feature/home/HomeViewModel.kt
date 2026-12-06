@@ -2,31 +2,32 @@ package uk.ac.tees.mad.s3533898.feature.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import uk.ac.tees.mad.s3533898.data.repository.AuthRepository
 import uk.ac.tees.mad.s3533898.data.repository.MedicineRepository
+import uk.ac.tees.mad.s3533898.domain.InteractionScreener
+import uk.ac.tees.mad.s3533898.domain.model.InteractionFlag
 import uk.ac.tees.mad.s3533898.domain.model.Medicine
-import javax.inject.Inject
 
 data class HomeUiState(
     val displayName: String = "",
     val medicines: List<Medicine> = emptyList(),
+    val interactions: List<InteractionFlag> = emptyList(),
     val isLoading: Boolean = true
 )
 
 /**
  * Home dashboard state (story B2): the user's greeting plus the live list of
- * medicines observed from the offline Room database. The interaction banner and
- * detail navigation are added in later sprints.
+ * medicines observed from the offline Room database. From Sprint 4 (story D1)
+ * every change to the list is also screened for possible interactions.
  */
-@HiltViewModel
-class HomeViewModel @Inject constructor(
+class HomeViewModel constructor(
     medicineRepository: MedicineRepository,
-    authRepository: AuthRepository
+    authRepository: AuthRepository,
+    private val interactionScreener: InteractionScreener
 ) : ViewModel() {
 
     val uiState: StateFlow<HomeUiState> =
@@ -37,6 +38,7 @@ class HomeViewModel @Inject constructor(
             HomeUiState(
                 displayName = prefs.displayName,
                 medicines = medicines,
+                interactions = interactionScreener.screen(medicines),
                 isLoading = false
             )
         }.stateIn(

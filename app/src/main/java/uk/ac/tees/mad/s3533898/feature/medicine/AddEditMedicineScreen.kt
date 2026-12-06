@@ -28,7 +28,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import uk.ac.tees.mad.s3533898.core.di.MediMateViewModelFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /**
@@ -39,7 +40,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 @Composable
 fun AddEditMedicineScreen(
     onDone: () -> Unit,
-    viewModel: AddEditMedicineViewModel = hiltViewModel()
+    viewModel: AddEditMedicineViewModel = viewModel(factory = MediMateViewModelFactory)
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var showDeleteDialog by remember { mutableStateOf(false) }
@@ -120,7 +121,7 @@ fun AddEditMedicineScreen(
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text("Delete medicine?") },
-            text = { Text("This will remove ${state.name}.") },
+            text = { Text("This will remove ${state.name} and its reminders.") },
             confirmButton = {
                 TextButton(onClick = { showDeleteDialog = false; viewModel.delete() }) {
                     Text("Delete")

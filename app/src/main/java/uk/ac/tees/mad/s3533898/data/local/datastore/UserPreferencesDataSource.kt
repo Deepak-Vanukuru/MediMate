@@ -5,19 +5,15 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import uk.ac.tees.mad.s3533898.domain.model.UserPreferences
-import javax.inject.Inject
-import javax.inject.Singleton
 
 private val Context.dataStore by preferencesDataStore(name = "medimate_user")
 
 /** Reads/writes the local account to Preferences DataStore. */
-@Singleton
-class UserPreferencesDataSource @Inject constructor(
-    @ApplicationContext private val context: Context
+class UserPreferencesDataSource constructor(
+    private val context: Context
 ) {
     private object Keys {
         val HAS_ACCOUNT = booleanPreferencesKey("has_account")

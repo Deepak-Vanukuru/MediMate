@@ -7,6 +7,11 @@
     <!-- Sprint 3: openFDA drug lookup over HTTPS, and camera for barcode scanning. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Sprint 4: dose reminders (notifications, exact alarms, re-arm after reboot). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 
     <application
         android:name=".MediMateApp"
@@ -31,6 +36,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Posts the dose reminder notification when an alarm fires (Sprint 4). -->
+        <receiver
+            android:name=".feature.reminder.ReminderReceiver"
+            android:exported="false" />
+
+        <!-- Re-arms reminders after the phone restarts (Sprint 4). -->
+        <receiver
+            android:name=".feature.reminder.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
     </application>
 

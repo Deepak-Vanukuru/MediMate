@@ -3,7 +3,6 @@ package uk.ac.tees.mad.s3533898.feature.medicine
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -14,7 +13,6 @@ import uk.ac.tees.mad.s3533898.data.repository.MedicineRepository
 import uk.ac.tees.mad.s3533898.domain.model.DrugInfo
 import uk.ac.tees.mad.s3533898.domain.model.Medicine
 import uk.ac.tees.mad.s3533898.domain.model.withFda
-import javax.inject.Inject
 
 enum class DetailMode { SAVED, PREVIEW, EMPTY }
 
@@ -33,8 +31,7 @@ data class DetailUiState(
     val deleted: Boolean = false
 )
 
-@HiltViewModel
-class MedicineDetailViewModel @Inject constructor(
+class MedicineDetailViewModel constructor(
     private val medicineRepository: MedicineRepository,
     private val drugInfoRepository: DrugInfoRepository,
     savedStateHandle: SavedStateHandle

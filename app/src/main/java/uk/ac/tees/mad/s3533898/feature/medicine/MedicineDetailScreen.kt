@@ -28,7 +28,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import uk.ac.tees.mad.s3533898.core.di.MediMateViewModelFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,7 +39,7 @@ fun MedicineDetailScreen(
     onAdded: () -> Unit,
     onEdit: (Long) -> Unit,
     onDeleted: () -> Unit,
-    viewModel: MedicineDetailViewModel = hiltViewModel()
+    viewModel: MedicineDetailViewModel = viewModel(factory = MediMateViewModelFactory)
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
