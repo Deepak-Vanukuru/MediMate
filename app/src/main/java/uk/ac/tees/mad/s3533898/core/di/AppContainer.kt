@@ -18,6 +18,7 @@ import uk.ac.tees.mad.s3533898.data.remote.api.OpenFdaApi
 import uk.ac.tees.mad.s3533898.data.repository.AuthRepository
 import uk.ac.tees.mad.s3533898.data.repository.DrugInfoRepository
 import uk.ac.tees.mad.s3533898.data.repository.MedicineRepository
+import uk.ac.tees.mad.s3533898.domain.InteractionScreener
 import java.util.concurrent.TimeUnit
 
 /**
@@ -80,4 +81,7 @@ class AppContainer(private val context: Context) {
     val medicineRepository: MedicineRepository by lazy { MedicineRepository(medicineDao) }
 
     val drugInfoRepository: DrugInfoRepository by lazy { DrugInfoRepository(openFdaApi) }
+
+    /** Label based interaction screening (story D1). Pure logic, no Android dependencies. */
+    val interactionScreener: InteractionScreener by lazy { InteractionScreener() }
 }

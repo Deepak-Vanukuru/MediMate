@@ -18,7 +18,9 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Medication
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -37,14 +39,16 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import uk.ac.tees.mad.s3533898.core.di.MediMateViewModelFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import uk.ac.tees.mad.s3533898.domain.model.InteractionFlag
 import uk.ac.tees.mad.s3533898.domain.model.Medicine
 
 /**
  * Home: the "My Medicines" dashboard.
  *
- * Sprint 2 (first half) shows the live list of medicines read from the offline
- * Room database, with an empty state and the + button to add one (stories B1,
- * B2). Tapping a medicine to edit or delete it (B3) arrives in the second half.
+ * Shows the live list of medicines read from the offline Room database, with
+ * an empty state and the + button to add one (stories B1, B2). From Sprint 4
+ * (story D1) an interaction banner appears above the list when two saved
+ * medicines may interact, always with a "screening, not advice" disclaimer.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -94,6 +98,9 @@ fun HomeScreen(
                             modifier = Modifier.padding(bottom = 4.dp)
                         )
                     }
+                    if (state.interactions.isNotEmpty()) {
+                        item { InteractionBanner(state.interactions) }
+                    }
                     items(state.medicines, key = { it.id }) { medicine ->
                         MedicineCard(medicine = medicine, onClick = { onMedicineClick(medicine.id) })
                     }
@@ -107,6 +114,40 @@ fun HomeScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun InteractionBanner(flags: List<InteractionFlag>) {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.18f)
+        ),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary)
+                Text(
+                    "Possible interactions (${flags.size})",
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(start = 8.dp)
+                )
+            }
+            flags.take(5).forEach { flag ->
+                Text(
+                    "• ${flag.explanation}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+            Text(
+                "Screening aid only, not medical advice. Always confirm with a pharmacist or doctor.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.padding(top = 8.dp)
+            )
         }
     }
 }
