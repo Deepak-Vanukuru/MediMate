@@ -62,8 +62,6 @@ dependencies {
     implementation(libs.androidx.material.icons.extended)
     implementation(libs.androidx.navigation.compose)
 
-    // Hilt (DI)
-
     // Room (local persistence + offline cache)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
