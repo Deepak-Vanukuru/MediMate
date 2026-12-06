@@ -10,6 +10,7 @@ import uk.ac.tees.mad.s3533898.feature.auth.AuthViewModel
 import uk.ac.tees.mad.s3533898.feature.home.HomeViewModel
 import uk.ac.tees.mad.s3533898.feature.medicine.AddEditMedicineViewModel
 import uk.ac.tees.mad.s3533898.feature.medicine.MedicineDetailViewModel
+import uk.ac.tees.mad.s3533898.feature.reminder.ReminderViewModel
 import uk.ac.tees.mad.s3533898.feature.search.SearchViewModel
 
 /** The app's dependency container, read from the Application in these extras. */
@@ -32,6 +33,9 @@ val MediMateViewModelFactory = viewModelFactory {
         )
     }
     initializer { SearchViewModel(container().drugInfoRepository) }
+    initializer {
+        ReminderViewModel(container().medicineRepository, container().reminderRepository)
+    }
     initializer {
         AddEditMedicineViewModel(container().medicineRepository, createSavedStateHandle())
     }

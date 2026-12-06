@@ -9,15 +9,18 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import uk.ac.tees.mad.s3533898.BuildConfig
+import uk.ac.tees.mad.s3533898.core.reminder.ReminderScheduler
 import uk.ac.tees.mad.s3533898.core.security.CryptoManager
 import uk.ac.tees.mad.s3533898.core.security.DatabaseKeyProvider
 import uk.ac.tees.mad.s3533898.data.local.MediMateDatabase
 import uk.ac.tees.mad.s3533898.data.local.dao.MedicineDao
+import uk.ac.tees.mad.s3533898.data.local.dao.ReminderDao
 import uk.ac.tees.mad.s3533898.data.local.datastore.UserPreferencesDataSource
 import uk.ac.tees.mad.s3533898.data.remote.api.OpenFdaApi
 import uk.ac.tees.mad.s3533898.data.repository.AuthRepository
 import uk.ac.tees.mad.s3533898.data.repository.DrugInfoRepository
 import uk.ac.tees.mad.s3533898.data.repository.MedicineRepository
+import uk.ac.tees.mad.s3533898.data.repository.ReminderRepository
 import uk.ac.tees.mad.s3533898.domain.InteractionScreener
 import java.util.concurrent.TimeUnit
 
@@ -47,11 +50,14 @@ class AppContainer(private val context: Context) {
         val factory = SupportOpenHelperFactory(databaseKeyProvider.getOrCreatePassphrase())
         Room.databaseBuilder(context, MediMateDatabase::class.java, MediMateDatabase.NAME)
             .openHelperFactory(factory)
+            .addMigrations(MediMateDatabase.MIGRATION_1_2)
             .fallbackToDestructiveMigration()
             .build()
     }
 
     private val medicineDao: MedicineDao by lazy { database.medicineDao() }
+
+    private val reminderDao: ReminderDao by lazy { database.reminderDao() }
 
     private val okHttpClient: OkHttpClient by lazy {
         val logging = HttpLoggingInterceptor().apply {
@@ -81,6 +87,13 @@ class AppContainer(private val context: Context) {
     val medicineRepository: MedicineRepository by lazy { MedicineRepository(medicineDao) }
 
     val drugInfoRepository: DrugInfoRepository by lazy { DrugInfoRepository(openFdaApi) }
+
+    /** Dose reminders (story D2): AlarmManager scheduling plus the Room backed repository. */
+    val reminderScheduler: ReminderScheduler by lazy { ReminderScheduler(context) }
+
+    val reminderRepository: ReminderRepository by lazy {
+        ReminderRepository(reminderDao, medicineDao, reminderScheduler)
+    }
 
     /** Label based interaction screening (story D1). Pure logic, no Android dependencies. */
     val interactionScreener: InteractionScreener by lazy { InteractionScreener() }

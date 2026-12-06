@@ -121,7 +121,7 @@ fun AddEditMedicineScreen(
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text("Delete medicine?") },
-            text = { Text("This will remove ${state.name}.") },
+            text = { Text("This will remove ${state.name} and its reminders.") },
             confirmButton = {
                 TextButton(onClick = { showDeleteDialog = false; viewModel.delete() }) {
                     Text("Delete")
