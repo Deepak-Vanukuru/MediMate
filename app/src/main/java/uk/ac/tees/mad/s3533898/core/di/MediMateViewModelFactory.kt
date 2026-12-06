@@ -24,7 +24,13 @@ private fun CreationExtras.container() =
  */
 val MediMateViewModelFactory = viewModelFactory {
     initializer { AuthViewModel(container().authRepository) }
-    initializer { HomeViewModel(container().medicineRepository, container().authRepository) }
+    initializer {
+        HomeViewModel(
+            container().medicineRepository,
+            container().authRepository,
+            container().interactionScreener
+        )
+    }
     initializer { SearchViewModel(container().drugInfoRepository) }
     initializer {
         AddEditMedicineViewModel(container().medicineRepository, createSavedStateHandle())
