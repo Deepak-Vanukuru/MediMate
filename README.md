@@ -20,9 +20,21 @@ device behind a biometric lock.
   permissions, GDPR "delete all my data", and an on screen medical disclaimer
 
 ## Tech stack
-Kotlin · Jetpack Compose (Material 3) · MVVM + Repository · Hilt · Room ·
+Kotlin · Jetpack Compose (Material 3) · MVVM + Repository · manual dependency injection (AppContainer) · Room ·
 Retrofit/OkHttp/Gson · Coroutines/Flow · CameraX + ML Kit Barcode ·
 AndroidX Biometric · DataStore · SQLCipher · openFDA & RxNorm web services.
+
+## Dependency injection
+MediMate does not use Hilt or Dagger. `core/di/AppContainer.kt` creates the database,
+repositories and other shared objects once, and `core/di/MediMateViewModelFactory.kt`
+builds each ViewModel from them. Broadcast receivers (reminders, reboot) read the same
+container from `MediMateApp`.
+
+## Branching
+- `main`: released code, merged from `develop` at the end of each sprint and tagged (`v0.1` to `v0.4`).
+- `develop`: integration branch.
+- `feature/<story>`: one branch per user story (e.g. `feature/D2-dose-reminders`), merged into `develop`.
+- `refactor/remove-hilt`: the change that replaced Hilt with the manual container.
 
 ## Build & run
 1. Open the `MediMate/app` folder in Android Studio (Giraffe/Koala or newer).
