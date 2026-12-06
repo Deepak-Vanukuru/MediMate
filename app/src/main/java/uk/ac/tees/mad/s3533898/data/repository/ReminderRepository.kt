@@ -34,6 +34,11 @@ class ReminderRepository(
      */
     suspend fun isActive(id: Long): Boolean = reminderDao.getById(id)?.enabled == true
 
+    /** Cancel every pending alarm (used by the GDPR "delete all my data" wipe). */
+    suspend fun cancelAll() {
+        reminderDao.getAll().forEach { scheduler.cancel(it.id) }
+    }
+
     /** Re-arm every enabled reminder (used after the phone restarts). */
     suspend fun rescheduleAll() {
         reminderDao.getAllEnabled().forEach { r ->

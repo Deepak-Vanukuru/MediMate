@@ -30,4 +30,8 @@ interface MedicineDao {
 
     @Delete
     suspend fun delete(medicine: MedicineEntity)
+
+    /** GDPR wipe (story D3). Reminders are removed by the foreign key cascade. */
+    @Query("DELETE FROM medicines")
+    suspend fun deleteAll()
 }

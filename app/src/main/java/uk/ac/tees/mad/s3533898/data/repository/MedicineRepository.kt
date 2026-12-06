@@ -24,4 +24,6 @@ class MedicineRepository constructor(
         else { medicineDao.update(medicine.toEntity()); medicine.id }
 
     suspend fun delete(medicine: Medicine) = medicineDao.delete(medicine.toEntity())
+
+    suspend fun deleteAll() = medicineDao.deleteAll()
 }
