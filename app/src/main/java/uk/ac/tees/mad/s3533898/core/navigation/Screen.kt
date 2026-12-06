@@ -8,7 +8,7 @@ import android.net.Uri
  * Splash, register and login (Sprint 1), plus the medicine management flow.
  * From Sprint 3 the Home + button opens Search (openFDA), a result or a scanned
  * barcode opens a Medicine Detail screen, and tapping a saved medicine opens its
- * cached detail. Reminders and Profile remain placeholders until Sprint 4.
+ * cached detail. Reminders and Profile are full screens from Sprint 4.
  */
 sealed class Screen(val route: String) {
     data object Splash : Screen("splash")

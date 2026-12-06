@@ -10,9 +10,9 @@ import androidx.navigation.navArgument
 import uk.ac.tees.mad.s3533898.feature.auth.LoginScreen
 import uk.ac.tees.mad.s3533898.feature.auth.RegisterScreen
 import uk.ac.tees.mad.s3533898.feature.home.HomeScreen
-import uk.ac.tees.mad.s3533898.feature.home.PlaceholderScreen
 import uk.ac.tees.mad.s3533898.feature.medicine.AddEditMedicineScreen
 import uk.ac.tees.mad.s3533898.feature.medicine.MedicineDetailScreen
+import uk.ac.tees.mad.s3533898.feature.profile.ProfileScreen
 import uk.ac.tees.mad.s3533898.feature.reminder.RemindersScreen
 import uk.ac.tees.mad.s3533898.feature.scan.ScanScreen
 import uk.ac.tees.mad.s3533898.feature.search.SearchScreen
@@ -21,10 +21,9 @@ import uk.ac.tees.mad.s3533898.feature.splash.SplashScreen
 /**
  * App navigation graph.
  *
- * Sprint 1 wires the full access flow (splash then register or login then home)
- * and the scaffold from Home out to Add, Reminders and Profile. The three
- * placeholder destinations prove navigation and back behaviour work before the
- * real features arrive in later sprints.
+ * Access flow (splash then register or login then home), the medicine flow
+ * (search, scan, detail, add/edit), and from Sprint 4 the Reminders and
+ * Profile screens. Logging out or wiping data clears the whole back stack.
  */
 @Composable
 fun MediMateNavHost(navController: NavHostController = rememberNavController()) {
@@ -125,10 +124,18 @@ fun MediMateNavHost(navController: NavHostController = rememberNavController()) 
         }
 
         composable(Screen.Profile.route) {
-            PlaceholderScreen(
-                title = "Profile",
-                message = "Profile, security settings and GDPR data controls arrive in later sprints.",
-                onBack = { navController.popBackStack() }
+            ProfileScreen(
+                onBack = { navController.popBackStack() },
+                onLoggedOut = {
+                    navController.navigate(Screen.Login.route) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                },
+                onDataWiped = {
+                    navController.navigate(Screen.Register.route) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
             )
         }
     }

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Medication
 import androidx.compose.material.icons.filled.Notifications
@@ -204,42 +203,5 @@ private fun EmptyState(name: String) {
             color = MaterialTheme.colorScheme.secondary,
             modifier = Modifier.padding(top = 8.dp)
         )
-    }
-}
-
-/**
- * Simple placeholder destination used by the navigation scaffold for features
- * that arrive in later sprints (Reminders, Profile).
- */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun PlaceholderScreen(
-    title: String,
-    message: String,
-    onBack: () -> Unit
-) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(title) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                }
-            )
-        }
-    ) { padding ->
-        Box(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(32.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                message,
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.secondary
-            )
-        }
     }
 }
