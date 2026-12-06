@@ -2,14 +2,12 @@ package uk.ac.tees.mad.s3533898.feature.search
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import uk.ac.tees.mad.s3533898.data.repository.DrugInfoRepository
 import uk.ac.tees.mad.s3533898.domain.model.DrugInfo
-import javax.inject.Inject
 
 data class SearchUiState(
     val query: String = "",
@@ -19,8 +17,7 @@ data class SearchUiState(
     val error: String? = null
 )
 
-@HiltViewModel
-class SearchViewModel @Inject constructor(
+class SearchViewModel constructor(
     private val repository: DrugInfoRepository
 ) : ViewModel() {
 

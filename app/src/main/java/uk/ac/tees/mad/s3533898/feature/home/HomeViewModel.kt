@@ -2,7 +2,6 @@ package uk.ac.tees.mad.s3533898.feature.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -10,7 +9,6 @@ import kotlinx.coroutines.flow.stateIn
 import uk.ac.tees.mad.s3533898.data.repository.AuthRepository
 import uk.ac.tees.mad.s3533898.data.repository.MedicineRepository
 import uk.ac.tees.mad.s3533898.domain.model.Medicine
-import javax.inject.Inject
 
 data class HomeUiState(
     val displayName: String = "",
@@ -23,8 +21,7 @@ data class HomeUiState(
  * medicines observed from the offline Room database. The interaction banner and
  * detail navigation are added in later sprints.
  */
-@HiltViewModel
-class HomeViewModel @Inject constructor(
+class HomeViewModel constructor(
     medicineRepository: MedicineRepository,
     authRepository: AuthRepository
 ) : ViewModel() {
