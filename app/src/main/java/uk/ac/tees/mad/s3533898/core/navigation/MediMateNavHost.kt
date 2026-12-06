@@ -13,6 +13,7 @@ import uk.ac.tees.mad.s3533898.feature.home.HomeScreen
 import uk.ac.tees.mad.s3533898.feature.home.PlaceholderScreen
 import uk.ac.tees.mad.s3533898.feature.medicine.AddEditMedicineScreen
 import uk.ac.tees.mad.s3533898.feature.medicine.MedicineDetailScreen
+import uk.ac.tees.mad.s3533898.feature.reminder.RemindersScreen
 import uk.ac.tees.mad.s3533898.feature.scan.ScanScreen
 import uk.ac.tees.mad.s3533898.feature.search.SearchScreen
 import uk.ac.tees.mad.s3533898.feature.splash.SplashScreen
@@ -120,11 +121,7 @@ fun MediMateNavHost(navController: NavHostController = rememberNavController()) 
         }
 
         composable(Screen.Reminders.route) {
-            PlaceholderScreen(
-                title = "Reminders",
-                message = "Dose reminders arrive in Sprint 4.",
-                onBack = { navController.popBackStack() }
-            )
+            RemindersScreen(onBack = { navController.popBackStack() })
         }
 
         composable(Screen.Profile.route) {
