@@ -1,4 +1,4 @@
-# Keep Gson model classes used by Retrofit (openFDA / RxNorm DTOs)
+# Keep Gson model classes used by Retrofit (openFDA DTOs)
 -keep class uk.ac.tees.mad.s3533898.data.remote.dto.** { *; }
 -keepattributes Signature
 -keepattributes *Annotation*

@@ -14,7 +14,7 @@ data class MedicineEntity(
     val dosage: String = "",
     val form: String = "",
     val notes: String = "",
-    // Populated from openFDA / RxNorm in Sprint 3
+    // Populated from openFDA in Sprint 3
     val genericName: String? = null,
     val brandName: String? = null,
     val rxcui: String? = null,
