@@ -73,11 +73,16 @@ class AuthViewModel constructor(
     fun consumeError() {
         _uiState.value = _uiState.value.copy(error = null)
     }
+}
 
-    private fun validateRegistration(name: String, pin: String, confirm: String): String? = when {
-        name.isBlank() -> "Please enter a display name"
-        pin.length !in 4..8 || !pin.all { it.isDigit() } -> "PIN must be 4–8 digits"
-        pin != confirm -> "PINs do not match"
-        else -> null
-    }
+/**
+ * Registration rules, kept as a pure function so they can be unit tested:
+ * a display name, a 4 to 8 digit PIN, and a matching confirmation.
+ * Returns the message to show, or null when the input is valid.
+ */
+internal fun validateRegistration(name: String, pin: String, confirm: String): String? = when {
+    name.isBlank() -> "Please enter a display name"
+    pin.length !in 4..8 || !pin.all { it.isDigit() } -> "PIN must be 4–8 digits"
+    pin != confirm -> "PINs do not match"
+    else -> null
 }

@@ -18,11 +18,14 @@ device behind a biometric lock.
 - **Dose reminders** (AlarmManager + notifications, re armed after reboot)
 - **Privacy & security**: SQLCipher encrypted database, HTTPS only, least privilege
   permissions, GDPR "delete all my data", and an on screen medical disclaimer
+- **Quality & accessibility**: loading, empty and error states with retry on every data
+  screen; light, dark or system appearance; large font support; TalkBack headings and
+  large touch targets
 
 ## Tech stack
 Kotlin · Jetpack Compose (Material 3) · MVVM + Repository · manual dependency injection (AppContainer) · Room ·
 Retrofit/OkHttp/Gson · Coroutines/Flow · CameraX + ML Kit Barcode ·
-AndroidX Biometric · DataStore · SQLCipher · openFDA & RxNorm web services.
+AndroidX Biometric · DataStore · SQLCipher · openFDA web service.
 
 ## Dependency injection
 MediMate does not use Hilt or Dagger. `core/di/AppContainer.kt` creates the database,
@@ -31,27 +34,27 @@ builds each ViewModel from them. Broadcast receivers (reminders, reboot) read th
 container from `MediMateApp`.
 
 ## Branching
-- `main`: released code, merged from `develop` at the end of each sprint and tagged (`v0.1` to `v0.4`).
+- `main`: released code, merged from `develop` at the end of each sprint and tagged (`v0.1` to `v0.4`, then `v1.0`).
 - `develop`: integration branch.
 - `feature/<story>`: one branch per user story (e.g. `feature/D2-dose-reminders`), merged into `develop`.
 - `refactor/remove-hilt`: the change that replaced Hilt with the manual container.
+- `fix/<topic>`: bug fixes found in a sprint review.
 
 ## Build & run
-1. Open the `MediMate/app` folder in Android Studio (Giraffe/Koala or newer).
+1. Clone this repository and open the `MediMate` folder in Android Studio (Koala or newer).
 2. Ensure an Android SDK with **API 36** is installed (the project targets compileSdk 36, minSdk 26).
 3. Let Gradle sync (AGP 8.13, Gradle 8.13, Kotlin 2.0). `local.properties` must point to your SDK.
-4. Run on an emulator or device (API 26+). No API keys are required, openFDA and RxNorm are free and keyless.
+4. Run on an emulator or device (API 26+). No API keys are required: openFDA is free and keyless.
 
 Command line:
 ```
-cd MediMate/app
+cd MediMate
 ./gradlew :app:assembleDebug        # build the debug APK
 ./gradlew :app:testDebugUnitTest    # run unit tests
 ```
 
 ## Data sources
 - openFDA Drug Label API, https://api.fda.gov/drug/label.json
-- RxNorm / RxNav, https://rxnav.nlm.nih.gov/
 
 MediMate is an information aid, **not** a medical device. Always consult a
 qualified professional.

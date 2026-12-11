@@ -21,7 +21,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.NoPhotography
+import uk.ac.tees.mad.s3533898.core.ui.StatusMessage
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -41,6 +48,7 @@ fun ScanScreen(
     onBarcode: (String) -> Unit
 ) {
     val cameraPermission = rememberPermissionState(Manifest.permission.CAMERA)
+    var cameraFailed by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -55,13 +63,32 @@ fun ScanScreen(
         }
     ) { padding ->
         Box(modifier = Modifier.fillMaxSize().padding(padding)) {
-            if (cameraPermission.status.isGranted) {
-                CameraPreview(onBarcode = onBarcode)
+            if (cameraPermission.status.isGranted && cameraFailed) {
+                StatusMessage(
+                    icon = Icons.Filled.NoPhotography,
+                    title = "Camera not available",
+                    message = "MediMate couldn't open the camera on this device. Go back and search by name instead.",
+                    isError = true,
+                    actionLabel = "Back to search",
+                    onAction = onBack,
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            } else if (cameraPermission.status.isGranted) {
+                CameraPreview(onBarcode = onBarcode, onError = { cameraFailed = true })
+                // Instruction on a solid scrim so it stays readable over any camera image (E2).
                 Text(
                     "Point the camera at the barcode on the medicine box.",
                     color = MaterialTheme.colorScheme.onPrimary,
+                    style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(24.dp)
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(24.dp)
+                        .background(
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.85f),
+                            RoundedCornerShape(12.dp)
+                        )
+                        .padding(horizontal = 16.dp, vertical = 12.dp)
                 )
             } else {
                 Column(
@@ -85,7 +112,7 @@ fun ScanScreen(
 }
 
 @Composable
-private fun CameraPreview(onBarcode: (String) -> Unit) {
+private fun CameraPreview(onBarcode: (String) -> Unit, onError: () -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val cameraProviderFuture = remember { ProcessCameraProvider.getInstance(context) }
@@ -113,7 +140,8 @@ private fun CameraPreview(onBarcode: (String) -> Unit) {
                         analysis
                     )
                 } catch (_: Exception) {
-                    // Camera unavailable (e.g. emulator without a virtual camera)
+                    // Camera unavailable (e.g. emulator without a virtual camera): show an error state.
+                    onError()
                 }
             }, executor)
             previewView

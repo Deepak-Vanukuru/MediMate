@@ -1,5 +1,10 @@
 package uk.ac.tees.mad.s3533898.feature.search
 
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.SearchOff
+import uk.ac.tees.mad.s3533898.core.ui.LoadingState
+import uk.ac.tees.mad.s3533898.core.ui.StatusMessage
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,7 +23,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -92,17 +96,29 @@ fun SearchScreen(
 
             Box(modifier = Modifier.fillMaxSize()) {
                 when {
-                    state.isLoading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                    state.error != null -> Text(
-                        state.error!!,
-                        color = MaterialTheme.colorScheme.error,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.align(Alignment.Center).padding(16.dp)
+                    state.isLoading -> LoadingState("Searching the FDA database…")
+                    state.error != null -> StatusMessage(
+                        icon = Icons.Filled.CloudOff,
+                        title = "Can't reach the FDA database",
+                        message = state.error!!,
+                        isError = true,
+                        actionLabel = "Try again",
+                        onAction = viewModel::search,
+                        modifier = Modifier.align(Alignment.Center)
                     )
-                    state.hasSearched && state.results.isEmpty() -> Text(
-                        "No matches found. Try the generic name, or add it manually.",
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.align(Alignment.Center).padding(16.dp)
+                    state.hasSearched && state.results.isEmpty() -> StatusMessage(
+                        icon = Icons.Filled.SearchOff,
+                        title = "No matches found",
+                        message = "Try the generic name (for example ibuprofen), scan the barcode, or add it manually.",
+                        actionLabel = "Add manually",
+                        onAction = onAddManually,
+                        modifier = Modifier.align(Alignment.Center)
+                    )
+                    !state.hasSearched -> StatusMessage(
+                        icon = Icons.Filled.Search,
+                        title = "Search trusted drug information",
+                        message = "Type a medicine name above, or tap the scan icon to read the barcode on the box.",
+                        modifier = Modifier.align(Alignment.Center)
                     )
                     else -> LazyColumn(
                         contentPadding = PaddingValues(vertical = 8.dp),

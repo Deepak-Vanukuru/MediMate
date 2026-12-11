@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import uk.ac.tees.mad.s3533898.domain.model.ThemeMode
 import uk.ac.tees.mad.s3533898.domain.model.UserPreferences
 
 private val Context.dataStore by preferencesDataStore(name = "medimate_user")
@@ -21,6 +22,7 @@ class UserPreferencesDataSource constructor(
         val PIN_HASH = stringPreferencesKey("pin_hash")
         val PIN_SALT = stringPreferencesKey("pin_salt")
         val BIOMETRIC = booleanPreferencesKey("biometric_enabled")
+        val THEME_MODE = stringPreferencesKey("theme_mode")
     }
 
     val preferences: Flow<UserPreferences> = context.dataStore.data.map { p ->
@@ -29,7 +31,10 @@ class UserPreferencesDataSource constructor(
             displayName = p[Keys.DISPLAY_NAME] ?: "",
             pinHash = p[Keys.PIN_HASH] ?: "",
             pinSalt = p[Keys.PIN_SALT] ?: "",
-            biometricEnabled = p[Keys.BIOMETRIC] ?: false
+            biometricEnabled = p[Keys.BIOMETRIC] ?: false,
+            themeMode = p[Keys.THEME_MODE]
+                ?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
+                ?: ThemeMode.SYSTEM
         )
     }
 
@@ -50,6 +55,10 @@ class UserPreferencesDataSource constructor(
 
     suspend fun setBiometricEnabled(enabled: Boolean) {
         context.dataStore.edit { it[Keys.BIOMETRIC] = enabled }
+    }
+
+    suspend fun setThemeMode(mode: ThemeMode) {
+        context.dataStore.edit { it[Keys.THEME_MODE] = mode.name }
     }
 
     /** GDPR erasure: wipe the local account. */
