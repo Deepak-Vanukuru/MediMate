@@ -1,5 +1,9 @@
 package uk.ac.tees.mad.s3533898.feature.reminder
 
+import androidx.compose.material.icons.filled.NotificationsNone
+import uk.ac.tees.mad.s3533898.core.ui.LoadingState
+import uk.ac.tees.mad.s3533898.core.ui.StatusMessage
+
 import android.Manifest
 import android.app.TimePickerDialog
 import android.os.Build
@@ -80,11 +84,14 @@ fun RemindersScreen(
         }
     ) { padding ->
         Box(modifier = Modifier.fillMaxSize().padding(padding)) {
-            if (state.items.isEmpty()) {
-                Text(
-                    "Add a medicine first, then set reminders for it here.",
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.align(Alignment.Center).padding(32.dp)
+            if (state.isLoading) {
+                LoadingState("Loading your reminders…")
+            } else if (state.items.isEmpty()) {
+                StatusMessage(
+                    icon = Icons.Filled.NotificationsNone,
+                    title = "No medicines yet",
+                    message = "Add a medicine first, then set reminder times for it here.",
+                    modifier = Modifier.align(Alignment.Center)
                 )
             } else {
                 LazyColumn(
