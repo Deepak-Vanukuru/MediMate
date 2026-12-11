@@ -31,6 +31,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.viewmodel.compose.viewModel
 import uk.ac.tees.mad.s3533898.core.di.MediMateViewModelFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -147,7 +149,12 @@ fun MedicineDetailScreen(
 private fun InfoSection(title: String, body: String?) {
     if (body.isNullOrBlank()) return
     Column(modifier = Modifier.padding(top = 16.dp)) {
-        Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+        Text(
+            title,
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.semantics { heading() }
+        )
         Text(
             body.take(1500),
             style = MaterialTheme.typography.bodyMedium,

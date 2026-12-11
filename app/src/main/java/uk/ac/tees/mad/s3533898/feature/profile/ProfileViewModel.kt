@@ -12,10 +12,12 @@ import kotlinx.coroutines.launch
 import uk.ac.tees.mad.s3533898.data.repository.AuthRepository
 import uk.ac.tees.mad.s3533898.data.repository.MedicineRepository
 import uk.ac.tees.mad.s3533898.data.repository.ReminderRepository
+import uk.ac.tees.mad.s3533898.domain.model.ThemeMode
 
 data class ProfileUiState(
     val displayName: String = "",
-    val biometricEnabled: Boolean = false
+    val biometricEnabled: Boolean = false,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM
 )
 
 /** Profile screen state (story D3): fingerprint toggle and GDPR data wipe. */
@@ -27,7 +29,11 @@ class ProfileViewModel(
 
     val uiState: StateFlow<ProfileUiState> =
         authRepository.userPreferences.map {
-            ProfileUiState(displayName = it.displayName, biometricEnabled = it.biometricEnabled)
+            ProfileUiState(
+                displayName = it.displayName,
+                biometricEnabled = it.biometricEnabled,
+                themeMode = it.themeMode
+            )
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
@@ -39,6 +45,10 @@ class ProfileViewModel(
 
     fun toggleBiometric(enabled: Boolean) {
         viewModelScope.launch { authRepository.setBiometricEnabled(enabled) }
+    }
+
+    fun setThemeMode(mode: ThemeMode) {
+        viewModelScope.launch { authRepository.setThemeMode(mode) }
     }
 
     /** GDPR right to erasure: cancel alarms, wipe all health data and the local account. */
