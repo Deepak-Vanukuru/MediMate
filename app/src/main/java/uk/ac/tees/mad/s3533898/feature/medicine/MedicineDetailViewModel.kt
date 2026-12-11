@@ -110,6 +110,15 @@ class MedicineDetailViewModel constructor(
         }
     }
 
+    /** Retry a failed FDA lookup (story E1). */
+    fun retry() {
+        _state.update { it.copy(isLoading = true, error = null) }
+        load()
+    }
+
+    /** True when the error came from the network, so retrying can help. */
+    val canRetry: Boolean get() = savedId <= 0 && (ndc.isNotBlank() || name.isNotBlank())
+
     fun addToMyMedicines() {
         val info = previewInfo ?: return
         viewModelScope.launch {

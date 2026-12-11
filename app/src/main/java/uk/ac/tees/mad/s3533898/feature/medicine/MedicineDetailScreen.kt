@@ -1,5 +1,9 @@
 package uk.ac.tees.mad.s3533898.feature.medicine
 
+import androidx.compose.material.icons.filled.CloudOff
+import uk.ac.tees.mad.s3533898.core.ui.LoadingState
+import uk.ac.tees.mad.s3533898.core.ui.StatusMessage
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,7 +19,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -69,11 +72,25 @@ fun MedicineDetailScreen(
         }
     ) { padding ->
         if (state.isLoading) {
+            LoadingState("Loading drug information…", Modifier.padding(padding))
+            return@Scaffold
+        }
+
+        if (state.mode == DetailMode.EMPTY && state.error != null) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(padding),
                 verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
-            ) { CircularProgressIndicator() }
+            ) {
+                StatusMessage(
+                    icon = Icons.Filled.CloudOff,
+                    title = "Drug information unavailable",
+                    message = state.error!!,
+                    isError = true,
+                    actionLabel = if (viewModel.canRetry) "Try again" else null,
+                    onAction = if (viewModel.canRetry) viewModel::retry else null
+                )
+            }
             return@Scaffold
         }
 
