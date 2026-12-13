@@ -46,6 +46,7 @@ class MedicineDetailViewModel constructor(
 
     private var previewInfo: DrugInfo? = null
     private var savedMedicine: Medicine? = null
+    private var deleting = false
 
     init { load() }
 
@@ -60,10 +61,21 @@ class MedicineDetailViewModel constructor(
         }
     }
 
+    /**
+     * Watches the saved medicine, so the screen updates straight away after it
+     * is edited (found while recording the Sprint 5 demo: it used to keep
+     * showing the old dosage until reopened).
+     */
     private suspend fun loadSaved() {
-        val med = medicineRepository.getMedicine(savedId)
+        medicineRepository.observeMedicine(savedId).collect { med -> showSaved(med) }
+    }
+
+    private fun showSaved(med: Medicine?) {
         if (med == null) {
-            _state.update { it.copy(isLoading = false, error = "Medicine not found") }
+            // Null after a delete is expected: the screen is already closing.
+            if (!deleting) {
+                _state.update { it.copy(isLoading = false, error = "Medicine not found") }
+            }
             return
         }
         savedMedicine = med
@@ -130,6 +142,7 @@ class MedicineDetailViewModel constructor(
 
     fun delete() {
         val med = savedMedicine ?: return
+        deleting = true
         viewModelScope.launch {
             medicineRepository.delete(med)
             _state.update { it.copy(deleted = true) }
